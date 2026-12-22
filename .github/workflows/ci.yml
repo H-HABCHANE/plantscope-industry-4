@@ -1,0 +1,25 @@
+name: Tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reconstruire le projet Power BI et la démo
+        run: python src/build.py
+      - name: Tests
+        run: python -m unittest discover -s tests -v
+      - name: Les fichiers publiés correspondent aux sources
+        run: git diff --exit-code
+      - name: Figures
+        run: |
+          pip install -r requirements-figures.txt
+          python src/figures.py
