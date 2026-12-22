@@ -1,0 +1,30 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=16mm,top=14mm,bottom=12mm]{geometry}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage[french]{babel}
+\usepackage{tgheros,microtype,graphicx,xcolor,hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\definecolor{navy}{HTML}{12344D}\definecolor{teal}{HTML}{006F68}\definecolor{mint}{HTML}{E0F2EE}\definecolor{gray}{HTML}{476477}
+\hypersetup{colorlinks=true,urlcolor=teal,pdftitle={PlantScope - Lire un tableau de bord industriel},pdfauthor={Hicham Habchane}}
+\renewcommand{\familydefault}{\sfdefault}\pagestyle{empty}\setlength{\parindent}{0pt}
+\newcommand{\step}[2]{\par\vspace{11pt}{\color{teal}\fontsize{12}{15}\selectfont\bfseries #1\quad #2}\par\vspace{3pt}}
+\begin{document}
+\raggedright\hyphenpenalty=10000\color{navy}\fontsize{10.5}{14}\selectfont
+{\fontsize{17}{20}\selectfont\bfseries Plant\textcolor{teal}{Scope}}\hfill{\small\color{teal}\bfseries ISOLATION\quad / \quad GUIDE UTILISATEUR\quad / \quad DONNÉES SIMULÉES}\par
+\vspace{6pt}{\color{teal}\hrule height 1.2pt}\vspace{11pt}
+{\bfseries\fontsize{21}{24}\selectfont Repérer une dérive de consommation en usine\par}
+\vspace{5pt}
+L'équipe énergie suit huit sites fictifs. L'objectif est de repérer une usine à examiner en priorité, puis de préparer une question précise pour le responsable de production.\par
+\vspace{8pt}
+\includegraphics[width=\linewidth,trim=0 47 0 0,clip]{vue-energie.png}\par
+\vspace{3pt}{\small\color{gray}Vue de la démo autonome \textbf{PlantScope.html}. Les données couvrent les mois de décembre 2024 à novembre 2026.}\par
+\step{01}{Comparer les usines à production équivalente}
+Dans l'onglet \textbf{Énergie}, sélectionnez \textbf{Tous les sites} et \textbf{Déc. 2025 -- nov. 2026}. L'énergie consommée divisée par les tonnes produites donne 1\,228 kWh/t. Le réseau se situe 2,2\,\% sous sa cible. Une seule usine la dépasse, \textbf{Valmont} (+5,0\,\%).\par
+\step{02}{Isoler les mois à examiner}
+Cliquez sur \textbf{Examiner Valmont de juillet à novembre 2026}. La consommation atteint \textbf{1\,565 kWh/t} pour une cible de 1\,350, soit \textbf{15,9\,\% au-dessus de l'objectif}. Pour comparer à l'année précédente, choisissez \textbf{Juil. -- nov. 2025}. La consommation sur cette période était de 1\,337 kWh/t.\par
+\step{03}{Distinguer contrôles manquants et non-conformités}
+Revenez à \textbf{Juil. -- nov. 2026} et ouvrez \textbf{Checklists process}. Sur 420 contrôles prévus, 411 ont été réalisés et 354 sont conformes. Il manque 9 contrôles et 57 résultats sont non conformes. Ces chiffres ne suffisent pas à expliquer la dérive énergétique.\par
+\vspace{10pt}\setlength{\fboxsep}{9pt}
+\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright\textbf{\color{teal}Décision proposée}\quad Demander au responsable du site de rapprocher les relevés des compteurs et les quantités produites, puis d'examiner les lots concernés par les 57 écarts. Utilisez \textbf{Réinitialiser} pour retrouver la vue réseau.}}\par
+\vspace{10pt}
+{\small\textbf{Hicham Habchane}\hfill\href{mailto:hicham.habchane@etudiant.univ-perp.fr}{hicham.habchane@etudiant.univ-perp.fr}\hfill\href{https://github.com/H-HABCHANE}{github.com/H-HABCHANE}}\par
+\end{document}

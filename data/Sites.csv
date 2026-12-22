@@ -1,0 +1,9 @@
+Code,Usine,Pays,Produit,Lignes,Capacite
+FR01,Belrive,France,Rouleaux,2,53000
+FR02,Valmont,France,Panneaux,3,74000
+DE01,Lindenfeld,Allemagne,Panneaux,2,62000
+ES01,Solmesa,Espagne,Rouleaux,2,56000
+IT01,Valpiana,Italie,Panneaux,2,48000
+PL01,Brzegowo,Pologne,Rouleaux,3,80000
+UK01,Westmere,Royaume-Uni,Rouleaux,2,57000
+BE01,Rivendal,Belgique,Panneaux,1,32000

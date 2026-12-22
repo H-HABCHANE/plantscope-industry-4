@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlantScope | Industrie 4.0 • Isolation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#112f48;font:15px/1.45 Lato,Arial,sans-serif;font-variant-numeric:tabular-nums}main,.shell{width:min(1210px,93%);margin:auto}header{background:#102e47;color:white}
+.shell,.row,nav,.filters{display:flex;align-items:center;gap:18px}.shell{min-height:64px}.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:900}.brand svg{width:34px}.brand em{color:#8adfcf;font-style:normal}.badge{margin-left:auto;color:#d4e5ef;font-size:13px}.row{justify-content:space-between;margin:25px 0 16px}
+h1,h2,p{margin:0}h1{font-size:30px;letter-spacing:-.7px}h2{font-size:18px;margin-bottom:3px}p,small,footer{font-size:13px;color:#516779}.tag{color:#006e65;font-size:11px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase}
+nav{border-bottom:1px solid #cfdce4;margin-bottom:17px;gap:27px;overflow:auto}button,select{cursor:pointer;font:inherit;color:#214158;background:white;border:1px solid #cddce3;padding:8px 12px;border-radius:6px;max-width:100%}nav button{padding:10px 0;white-space:nowrap;font-weight:700;font-size:15px;border:0;border-bottom:3px solid transparent;background:transparent;border-radius:0;color:#526b7e}nav button[aria-pressed=true],nav button:hover{color:#006f66;border-color:#028474}button:focus-visible,select:focus-visible{outline:3px solid #db9038}
+.filters{align-items:flex-end;gap:10px}.filters label{font-size:12px;color:#526b7e;font-weight:bold}.filters select{display:block;font-size:14px;min-height:38px;margin-top:3px}.filters button{font-size:14px;min-height:38px}.metrics,.pair,.sites{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:16px}.pair{grid-template-columns:1.32fr 1fr}.sites{grid-template-columns:repeat(4,1fr)}article{background:white;border:1px solid #dfe7ed;border-radius:10px;padding:18px 22px;min-width:0}.big{font-size:31px;letter-spacing:-.6px;font-weight:900;margin:4px 0}.metrics article:first-child{background:#113957;border-color:#113957;color:white}.metrics article:first-child .tag{color:#8be4d4}.metrics article:first-child small{color:#e0e9f2}
+.call{background:#e0f2ee;color:#153f42;border-left:4px solid #07877a;padding:14px 18px;margin-bottom:16px;border-radius:0 6px 6px 0}.link{padding:0;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;font-weight:bold;font-size:14px;color:#006c65;border:0;background:none}.link:hover{color:#874617}
+.plot{display:block;width:100%;margin-top:9px}.key{display:inline-block;width:20px;height:3px;margin:0 8px 3px 4px;background:#007e76}.key.target{background:#c37732}.track{height:10px;background:#e8eef3;border-radius:3px;flex:1}.track span{display:block;border-radius:3px;background:#16827c;height:100%}.rank{display:flex;gap:12px;align-items:center;padding-top:12px;font-size:14px}.rank .link{width:86px;text-align:left}.rank b{width:90px;text-align:right}.rank.bad .track span{background:#c26c32}.rank.bad b{color:#a74414}
+.x{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{padding:8px 10px;text-align:right;font-size:14px;border-bottom:1px solid #e8eef2}th{font-size:12px;color:#526b7e}td:first-child,th:first-child{text-align:left}.sites h2{margin:6px 0}.sites .link{font-size:18px}footer{margin:18px 0 26px}.muted{color:#546f83}.lead{font-weight:bold;font-size:18px;line-height:2}.note{margin-top:7px}.flag{color:#a14517;font-weight:bold}
+@media(max-width:1020px){.metrics,.sites{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}.row{flex-wrap:wrap}.filters{flex-wrap:wrap}.badge{display:none}}
+@media(max-width:600px){article{padding:13px}.big{font-size:23px}.metrics,.sites,.pair{gap:9px}h1{font-size:24px}.row{margin-top:18px}.shell .muted{display:none}.tag{font-size:10px}.rank{gap:5px}.filters label{flex:1;min-width:125px}}
+</style></head>
+<body><header><div class="shell"><div class="brand"><svg viewBox="0 0 35 33" aria-hidden="true"><path fill="#79deca" d="M1 30V12l10-6v24zm12 0V12l10-6v24z"/><path fill="#fff" d="M25 30V1h8v29z"/></svg><span>Plant<em>Scope</em></span></div> <span>Isolation &nbsp; / &nbsp; Industrie 4.0</span><div class="badge">Hicham Habchane &nbsp; • &nbsp; Étude sur données simulées</div></div></header>
+<main><div class="row"><div><div class="tag">Performance industrielle &nbsp; / &nbsp; Simulation</div><h1 id="title"></h1></div>
+<div class="filters"><label>Usine<select id="plant"></select></label><label>Période<select id="period"><option>Déc. 2025 – nov. 2026</option><option>Déc. 2024 – nov. 2025</option><option>Juil. – nov. 2026</option><option>Juil. – nov. 2025</option><option>Les 24 mois</option></select></label><button onclick="resetView()">Réinitialiser</button></div></div>
+<nav id="nav" aria-label="Thèmes"></nav><div id="view"></div>
+<footer>PlantScope &nbsp; / &nbsp; Hicham Habchane &nbsp; • &nbsp; 8 usines fictives, données mensuelles simulées. Les objectifs servent uniquement à cet exercice.</footer></main>
+<script>
+const data=/*DB*/;
+const $=id=>document.getElementById(id);
+const fmt=(x,n=0)=>x.toLocaleString('fr-FR',{minimumFractionDigits:n,maximumFractionDigits:n});
+const pct=x=>fmt(100*x,1)+' %', euro=x=>fmt(x)+' €', tonne=x=>fmt(x)+' t';
+const names=['Énergie','Gains Industrie 4.0','Fiches usines','Checklists process','Circularité'];
+const labels=['Consommation par tonne','Suivi des gains validés','Identité des usines','Suivi des contrôles','Matières recyclées'];
+const unit=['kWh/t','€','t','%','%'];
+const facts=data.Production,sites=data.Sites;
+let page=0;
+$('plant').innerHTML='<option value="">Tous les sites</option>'+sites.map(s=>'<option value="'+s.Code+'">'+s.Usine+'</option>').join('');
+$('plant').onchange=$('period').onchange=render;
+function scope(r){
+ const n=$('period').selectedIndex;
+ return [r.Mois>='2025-12',r.Mois<'2025-12',r.Mois>='2026-07',r.Mois>='2025-07'&&r.Mois<'2025-12',true][n]
+}
+function selectSite(code){$('plant').value=code;render()}
+function resetView(){$('plant').value='';$('period').selectedIndex=0;render()}
+function drill(){$('period').selectedIndex=2;page=0;selectSite('FR02')}
+function tab(n){page=n;render()}
+function aggregate(rows){
+ const s=k=>rows.reduce((total,x)=>total+x[k],0);
+ const total=s('Tonnes'),intensity=s('KWh')/total,goal=s('CibleKWh')/total,delta=intensity/goal-1,
+ sales=s('GainsValides'),budget=s('GainsAttendus'),recycled=s('Recyclee'),mass=s('Matiere'),
+ done=s('Realises'),plan=s('Prevus'),pass=s('Conformes');
+ return {total,intensity,goal,delta,sales,budget,recycled,mass,done,plan,pass,coverage:done/plan,quality:pass/done,share:recycled/mass,energy:s('KWh')/1000}
+}
+const mainValue=m=>[m.intensity,m.sales,m.total,m.quality*100,m.share*100][page];
+const secondValue=m=>[m.goal,m.budget,null,m.coverage*100,null][page];
+const siteValue=m=>page===0?m.delta*100:mainValue(m);
+function metrics(m,ss){
+ const blocks=[
+ [['Intensité',fmt(m.intensity),'kWh par tonne produite'],['Cible pondérée',fmt(m.goal),'kWh par tonne produite'],['Écart à la cible',(m.delta>0?'+':'')+pct(m.delta),'Positif en cas de dépassement'],['Production',tonne(m.total),fmt(m.energy)+' MWh consommés']],
+ [['Gains validés',euro(m.sales),'Cumul sur la période'],['Objectif',euro(m.budget),'Cumul des objectifs mensuels'],['Atteinte',pct(m.sales/m.budget),'Gains validés / objectif'],['Écart',euro(m.sales-m.budget),'Réalisé moins objectif']],
+ [['Production',tonne(m.total),'Sur la période sélectionnée'],['Sites',ss.length,'Usines actives'],['Lignes',ss.reduce((a,b)=>a+b.Lignes,0),'Lignes de fabrication'],['Capacité annuelle',tonne(ss.reduce((a,b)=>a+b.Capacite,0)),'Capacité nominale sur un an']],
+ [['Conformité',pct(m.quality),fmt(m.pass)+' contrôles conformes'],['Couverture',pct(m.coverage),fmt(m.done)+' contrôles réalisés'],['Non-conformités',fmt(m.done-m.pass),'Parmi les contrôles réalisés'],['Non réalisés',fmt(m.plan-m.done),fmt(m.plan)+' contrôles prévus']],
+ [['Part recyclée',pct(m.share),'Sur les matières utilisées'],['Matière recyclée',tonne(m.recycled),'Incorporée en production'],['Total matières',tonne(m.mass),'Toutes matières entrantes'],['Production',tonne(m.total),'Produits finis']]
+ ];
+ return '<div class="metrics">'+blocks[page].map(([l,v,h])=>'<article><div class="tag">'+l+'</div><div class="big">'+v+'</div><small>'+h+'</small></article>').join('')+'</div>';
+}
+function plot(rows){
+ const months=[...new Set(rows.map(r=>r.Mois))].sort();
+ const values=months.map(a=>aggregate(rows.filter(r=>r.Mois===a)));
+ const series=[values.map(mainValue)];
+ if(secondValue(values[0])!==null)series.push(values.map(secondValue));
+ const flat=series.flat(),min=Math.min(...flat),max=Math.max(...flat),pad=Math.max(2,(max-min)*.2);
+ const start=Math.max(0,Math.floor(min-pad)),end=Math.ceil(max+pad);
+ const x=i=>75+495*i/(values.length-1),y=v=>224-192*(v-start)/(end-start);
+ let svg='<svg class="plot" viewBox="0 0 600 264" role="img" aria-label="Tendance mensuelle en '+unit[page]+'">';
+ for(let k=0;k<=4;k++){const v=start+(end-start)*k/4;svg+='<path d="M64 '+y(v)+'H583" stroke="#dce6ed"/><text x="54" text-anchor="end" y="'+(y(v)+4)+'" fill="#435f76" font-size="12">'+fmt(v)+'</text>'}
+ months.forEach((v,i)=>{if(values.length<13||i%2===0)svg+='<text x="'+x(i)+'" y="249" fill="#51677a" font-size="12" text-anchor="middle">'+v.slice(5)+'/'+v.slice(2,4)+'</text>'});
+ series.forEach((s,j)=>{const color=j?'#c37732':'#007e76';
+ svg+='<polyline fill="none" stroke="'+color+'" stroke-width="3" points="'+s.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>';
+ s.forEach((v,i)=>{svg+='<circle r="4" cx="'+x(i)+'" cy="'+y(v)+'" fill="'+color+'"><title>'+months[i]+' · '+fmt(v,1)+' '+unit[page]+'</title></circle>'})});
+ return svg+'</svg>';
+}
+function shortcut(s){return '<button class="link" onclick="selectSite(\''+s.Code+'\')">'+s.Usine+'</button>'}
+function render(){
+ $('title').textContent=labels[page];
+ $('nav').innerHTML=names.map((n,i)=>'<button aria-pressed="'+(page===i)+'" onclick="tab('+i+')">'+n+'</button>').join('');
+ const rows=facts.filter(scope),code=$('plant').value,sub=rows.filter(r=>!code||r.Code===code),ss=sites.filter(r=>!code||r.Code===code),m=aggregate(sub);
+ const all=sites.map(s=>({...s,...aggregate(rows.filter(r=>r.Code===s.Code))})).sort((a,b)=>siteValue(b)-siteValue(a));
+ const show=all.filter(s=>!code||s.Code===code);
+ const help=[
+ 'L’intensité correspond à la consommation totale divisée par le tonnage total. Une valeur positive de l’écart signale un dépassement de la cible.',
+ 'Les gains validés et les objectifs sont additionnés séparément. La réalisation d’un objectif financier ne garantit pas une amélioration énergétique.',
+ 'La capacité annuelle est une caractéristique de l’usine. Elle reste identique lorsque la période change.',
+ 'La couverture mesure la part des contrôles effectués. La conformité concerne uniquement les contrôles réalisés.',
+ 'La part recyclée correspond au tonnage recyclé divisé par la masse totale des matières incorporées.'][page];
+ const note=page===0&&code==='FR02'&&$('period').selectedIndex===2?'<b>Valmont dépasse sa cible de 15,9 %.</b> Vérifier les relevés des compteurs et les lots produits. Comparer ensuite les contrôles de la même période. <button class="link" onclick="tab(3)">Voir les checklists</button>':page===0&&!code&&$('period').selectedIndex===0?'<b>Une moyenne peut masquer un écart.</b> Le réseau est sous sa cible de 2,2 %, mais Valmont la dépasse de 5,0 %. <button class="link" onclick="drill()">Examiner Valmont de juillet à novembre 2026</button>':help;
+ const max=Math.max(...all.map(s=>Math.abs(siteValue(s))),1);
+ let html=metrics(m,ss)+'<div class="call">'+note+'</div>';
+ if(page===2)html+='<div class="sites">'+show.map(s=>'<article><div class="tag">'+s.Code+' · '+s.Pays+'</div><h2>'+shortcut(s)+'</h2><p>'+s.Produit+' · '+s.Lignes+' ligne(s)</p><div class="lead">'+tonne(s.total)+'</div><small>Capacité de '+tonne(s.Capacite)+'/an</small></article>').join('')+'</div>';
+ const title=['Intensité et cible','Gains validés et objectif','Production','Conformité et couverture','Part de matière recyclée'][page];
+ html+='<div class="pair"><article><h2>'+title+' · '+unit[page]+'</h2><p>'+(code?ss[0].Usine:'Toutes les usines')+' · '+$('period').selectedOptions[0].textContent+'</p>'+plot(sub)+'<small><i class="key"></i>'+['Intensité','Gains','Tonnes','Conformité','Part recyclée'][page]+(secondValue(m)!==null?' <i class="key target"></i>'+(page===3?'Couverture':'Objectif'):'')+'</small></article>'+
+ '<article><h2>'+(page===0?'Écart à la cible par usine':labels[page])+'</h2><p>Comparatif des 8 sites · Sélectionner une usine</p>'+
+ all.map(s=>{const v=siteValue(s),bad=page===0&&v>0;return '<div class="rank '+(bad?'bad':'')+'">'+shortcut(s)+'<div class="track"><span style="width:'+Math.abs(v)*100/max+'%"></span></div><b>'+(bad?'+':'')+fmt(v,[0,3,4].includes(page)?1:0)+' '+(page===0?'%':unit[page])+'</b></div>'}).join('')+
+ (page===0?'<p class="note">Longueur des barres = écart absolu. Orange = dépassement.</p>':'')+'</article></div>';
+ html+='<article><h2>Indicateurs par usine</h2><div class="x"><table><thead><tr><th>Usine</th><th>Production</th><th>Énergie</th><th>Écart cible</th><th>Gains validés</th><th>Couverture</th><th>Conformité</th><th>Part recyclée</th></tr></thead><tbody>'+
+ show.map(s=>'<tr><td>'+shortcut(s)+'</td><td>'+tonne(s.total)+'</td><td>'+fmt(s.intensity)+' kWh/t</td><td class="'+(s.delta>0?'flag':'')+'">'+(s.delta>0?'+':'')+pct(s.delta)+'</td><td>'+euro(s.sales)+'</td><td>'+pct(s.coverage)+'</td><td>'+pct(s.quality)+'</td><td>'+pct(s.share)+'</td></tr>').join('')+'</tbody></table></div></article>';
+ $('view').innerHTML=html;
+}
+render();
+</script></body></html>

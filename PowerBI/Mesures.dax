@@ -1,0 +1,41 @@
+Production totale = SUM(Production[Tonnes])
+
+Énergie consommée = SUM(Production[KWh]) / 1000
+
+Intensité énergétique = DIVIDE(SUM(Production[KWh]), [Production totale])
+
+Cible énergétique = DIVIDE(SUM(Production[CibleKWh]), [Production totale])
+
+Écart à la cible = DIVIDE(SUM(Production[KWh]) - SUM(Production[CibleKWh]), SUM(Production[CibleKWh]))
+
+Matière utilisée = SUM(Production[Matiere])
+
+Matière recyclée = SUM(Production[Recyclee])
+
+Part recyclée = DIVIDE([Matière recyclée], [Matière utilisée])
+
+Contrôles prévus = SUM(Production[Prevus])
+
+Contrôles réalisés = SUM(Production[Realises])
+
+Contrôles manquants = [Contrôles prévus] - [Contrôles réalisés]
+
+Non-conformités = [Contrôles réalisés] - SUM(Production[Conformes])
+
+Couverture = DIVIDE([Contrôles réalisés], [Contrôles prévus])
+
+Conformité = DIVIDE(SUM(Production[Conformes]), [Contrôles réalisés])
+
+Gains validés = SUM(Production[GainsValides])
+
+Objectif de gains = SUM(Production[GainsAttendus])
+
+Écart de gains = [Gains validés] - [Objectif de gains]
+
+Atteinte de la cible = DIVIDE([Gains validés], [Objectif de gains])
+
+Sites actifs = DISTINCTCOUNT(Production[Code])
+
+Nombre de lignes = SUM(Sites[Lignes])
+
+Capacité annuelle = SUM(Sites[Capacite])

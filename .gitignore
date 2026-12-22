@@ -1,0 +1,7 @@
+.pbi/
+__pycache__/
+.ruff_cache/
+*.pyc
+*.log
+*.aux
+*.out
